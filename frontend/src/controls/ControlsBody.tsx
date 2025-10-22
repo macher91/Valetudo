@@ -10,6 +10,7 @@ import RobotStatus from "./RobotStatus";
 import Dock from "./Dock";
 import CurrentStatistics from "./CurrentStatistics";
 import Attachments from "./Attachments";
+import Maps from "./Maps";
 import {FanSpeedMediumIcon, WaterGradeLowIcon} from "../components/CustomIcons";
 import React from "react";
 
@@ -24,6 +25,7 @@ const ControlsBody = (): React.ReactElement => {
         mopDockCleanTriggerSupported,
         mopDockDryTriggerSupported,
         currentStatistics,
+        mapList,
     ] = useCapabilitiesSupported(
         Capability.BasicControl,
         Capability.FanSpeedControl,
@@ -32,19 +34,21 @@ const ControlsBody = (): React.ReactElement => {
         Capability.AutoEmptyDockManualTrigger,
         Capability.MopDockCleanManualTrigger,
         Capability.MopDockDryManualTrigger,
-        Capability.CurrentStatistics
+        Capability.CurrentStatistics,
+        Capability.MapList,
     );
 
     const {
         data: robotInformation,
     } = useRobotInformationQuery();
-
+    console.log(mapList)
 
     return (
         <Grid2 container spacing={1.5} direction="column" sx={{userSelect: "none"}}>
             {basicControls && <BasicControls />}
 
             <RobotStatus />
+            {mapList && <Maps />}
 
             {operationMode && (
                 <PresetSelectionControl

@@ -1,3 +1,4 @@
+const Logger = require("../Logger");
 const events = require("./events");
 const handlers = require("./handlers");
 
@@ -28,6 +29,11 @@ class ValetudoEventHandlerFactory {
             });
         } else if (event instanceof events.PendingMapChangeValetudoEvent) {
             return new handlers.PendingMapChangeValetudoEventHandler({
+                robot: this.robot,
+                event: event
+            });
+        } else if (event instanceof events.MultiMapRefreshValetudoEvent) {
+            return new handlers.MultiMapRefreshValetudoEventHandler({
                 robot: this.robot,
                 event: event
             });

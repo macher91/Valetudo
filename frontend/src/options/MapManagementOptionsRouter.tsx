@@ -1,6 +1,7 @@
 import {Route} from "react-router";
 import {Navigate, Routes} from "react-router-dom";
 import MapManagement from "./MapManagement";
+import MultiMapPage from "../map/MultiMapPage";
 import EditMapPage from "../map/EditMapPage";
 import {useCapabilitiesSupported} from "../CapabilitiesProvider";
 import {Capability} from "../api";
@@ -12,11 +13,13 @@ const OptionsRouter = (): React.ReactElement => {
         combinedVirtualRestrictionsCapabilitySupported,
 
         mapSegmentEditCapabilitySupported,
-        mapSegmentRenameCapabilitySupported
+        mapSegmentRenameCapabilitySupported,
+        mapListSupported,
     ] = useCapabilitiesSupported(
         Capability.CombinedVirtualRestrictions,
 
         Capability.MapSegmentEdit,
+        Capability.MapList,
         Capability.MapSegmentRename
     );
 
@@ -46,6 +49,16 @@ const OptionsRouter = (): React.ReactElement => {
                     }
                 />
             }
+            {
+                mapListSupported &&
+                <Route
+                    path={"multimap"}
+                    element={
+                        <MultiMapPage/>
+                    }
+                />
+            }
+
 
             <Route path={"robot_coverage"} element={<RobotCoverageMapPage/>}/>
 

@@ -11,6 +11,7 @@ class RobotState extends ContainerEntity {
      *
      * @param {object} options
      * @param {import("../map/ValetudoMap")} options.map
+     * @param {Array<import("../map/ValetudoMap")>} options.maps
      * @param {Array<import("./attributes/StateAttribute")>} [options.attributes]
      * @param {object} [options.metaData]
      */
@@ -18,6 +19,7 @@ class RobotState extends ContainerEntity {
         super(options);
 
         this.map = options.map;
+        this.maps = options.maps;
 
         this.metaData.version = 1;
     }

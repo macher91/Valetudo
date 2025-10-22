@@ -20,9 +20,11 @@ class HassComponent {
         this.componentId = options.componentId;
 
         this.topicRefSubscriber = new CallbackHassAnchorSubscriber(async () => {
+            console.log("this.refreshAutoconf")
             await this.refreshAutoconf();
         });
         this.anchorSubscriber = new CallbackHassAnchorSubscriber(async () => {
+            console.log("this.refresh")
             await this.refresh();
         });
     }

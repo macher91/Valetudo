@@ -166,6 +166,8 @@ const MapManagement = (): React.ReactElement => {
         mapSegmentEditCapabilitySupported,
         mapSegmentRenameCapabilitySupported,
 
+        mapListSupported,
+
         combinedVirtualRestrictionsCapabilitySupported
     ] = useCapabilitiesSupported(
         Capability.PersistentMapControl,
@@ -174,6 +176,8 @@ const MapManagement = (): React.ReactElement => {
 
         Capability.MapSegmentEdit,
         Capability.MapSegmentRename,
+
+        Capability.MapList,
 
         Capability.CombinedVirtualRestrictions
     );
@@ -202,6 +206,18 @@ const MapManagement = (): React.ReactElement => {
                 items.push(
                     <MapResetButtonItem key="mapReset"/>
                 );
+            }
+
+            if (mapListSupported){
+                items.push(
+                    <LinkListMenuItem
+                    key="mapsManagement"
+                    url="/options/map_management/multimap"
+                    primaryLabel="MultiMap Management"
+                    secondaryLabel="Modify the maps segments"
+                    icon={<SegmentEditIcon/>}
+                />
+                )
             }
 
             if (

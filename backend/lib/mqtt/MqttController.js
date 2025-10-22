@@ -90,6 +90,7 @@ class MqttController {
         });
 
         this.valetudoEventStore.onEventsUpdated(() => {
+            Logger.info("Valetudo events updated");
             this.onValetudoEventsUpdated();
         });
 
@@ -263,7 +264,7 @@ class MqttController {
                 if (this.state !== HomieCommonAttributes.STATE.READY) {
                     return;
                 }
-
+                this.robotHandle.re
                 this.robotHandle.refresh().catch((reason => {
                     Logger.error("Failed auto refresh:", reason);
                 }));
@@ -614,9 +615,10 @@ class MqttController {
     }
 
     onValetudoEventsUpdated() {
+        Logger.info(this.currentConfig.enabled && this.isInitialized && this.robotHandle !== null)
         if (this.currentConfig.enabled && this.isInitialized && this.robotHandle !== null) {
             const valetudoEventsHandle = this.robotHandle.getValetudoEventsHandle();
-
+            
             if (valetudoEventsHandle !== null) {
                 valetudoEventsHandle.onValetudoEventsUpdated();
             }

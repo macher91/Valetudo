@@ -20,6 +20,9 @@ import {
     LogLevelResponse,
     ManualControlInteraction,
     ManualControlProperties,
+    MapEntry,
+    MapRenameActionRequestParameters,
+    MapDeleteActionRequestParameters,
     MapSegmentationActionRequestParameters,
     MapSegmentationProperties,
     MapSegmentEditJoinRequestParameters,
@@ -28,6 +31,7 @@ import {
     MopDockMopWashTemperature,
     MopDockMopWashTemperaturePayload,
     MopDockMopWashTemperatureProperties,
+    MapSelectCurrentActionRequestParameters,
     MQTTConfiguration,
     MQTTProperties,
     MQTTStatus,
@@ -294,6 +298,51 @@ export const fetchSegments = async (): Promise<Segment[]> => {
         .then(({data}) => {
             return data;
         });
+};
+
+export const fetchMapList = async (): Promise<MapEntry[]> => {
+    return valetudoAPI
+        .get<MapEntry[]>(`/robot/capabilities/${Capability.MapList}`)
+        .then(({data}) => {
+            return data;
+        });
+};
+
+export const sendMapSelectCurrentCommand = async (
+    parameters: MapSelectCurrentActionRequestParameters
+): Promise<void> => {
+    await valetudoAPI.put(
+        `/robot/capabilities/${Capability.MapList}`,
+        {
+            action: "map_select_current",
+            map_id: parameters.map_id,
+        }
+    );
+};
+
+export const sendMapRenameCommand = async (
+    parameters: MapRenameActionRequestParameters
+): Promise<void> => {
+    await valetudoAPI.put(
+        `/robot/capabilities/${Capability.MapList}`,
+        {
+            action: "map_rename",
+            map_id: parameters.map_id,
+            name: parameters.name
+        }
+    );
+};
+
+export const sendMapDeleteCommand = async (
+    parameters: MapDeleteActionRequestParameters
+): Promise<void> => {
+    await valetudoAPI.put(
+        `/robot/capabilities/${Capability.MapList}`,
+        {
+            action: "map_delete",
+            map_id: parameters.map_id,
+        }
+    );
 };
 
 export const fetchMapSegmentationProperties = async (): Promise<MapSegmentationProperties> => {

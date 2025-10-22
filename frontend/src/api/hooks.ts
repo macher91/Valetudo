@@ -24,6 +24,7 @@ import {
     fetchManualControlProperties,
     fetchManualControlState,
     fetchMap,
+    fetchMapList,
     fetchMapSegmentationProperties,
     fetchMQTTConfiguration,
     fetchMQTTProperties,
@@ -135,6 +136,9 @@ import {
     sendMopTwistControlState,
     fetchMopDockMopAutoDryingControlState,
     sendMopDockMopAutoDryingControlState,
+    sendMapSelectCurrentCommand,
+    sendMapRenameCommand,
+    sendMapDeleteCommand,
 } from "./client";
 import {
     PresetSelectionState,
@@ -153,11 +157,15 @@ import {
     HighResolutionManualControlInteraction,
     HTTPBasicAuthConfiguration,
     ManualControlInteraction,
+    MapEntry,
     MapSegmentationActionRequestParameters,
     MapSegmentEditJoinRequestParameters,
     MapSegmentEditSplitRequestParameters,
     MapSegmentRenameRequestParameters,
     MopDockMopWashTemperature,
+    MapSelectCurrentActionRequestParameters,
+    MapRenameActionRequestParameters,
+    MapDeleteActionRequestParameters,
     MQTTConfiguration,
     NetworkAdvertisementConfiguration,
     NTPClientConfiguration,
@@ -184,6 +192,8 @@ enum QueryKey {
     PresetSelections = "preset_selections",
     ZoneProperties = "zone_properties",
     Segments = "segments",
+    MapList = "map_list",
+    MapSelectCurrent = "map_select_current",
     MapSegmentationProperties = "map_segmentation_properties",
     PersistentMap = "persistent_map",
     RobotInformation = "robot_information",
@@ -499,6 +509,59 @@ export const useSegmentsQuery = () => {
     return useQuery({
         queryKey: [QueryKey.Segments],
         queryFn: fetchSegments
+    });
+};
+
+export const useMapListQuery = () => {
+    return useQuery({
+        queryKey: [QueryKey.MapList],
+        queryFn: fetchMapList
+    });
+};
+
+
+export const useMapSelectCurrentMutation = () => {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: (parameters: MapSelectCurrentActionRequestParameters) => {
+            return sendMapSelectCurrentCommand(parameters).then(fetchMapList);
+        },
+        onError: useOnCommandError(Capability.MapList),
+        onSuccess: async (data, ...args) => {
+            queryClient.setQueryData<MapEntry[]>([QueryKey.MapList], data, {
+                updatedAt: Date.now(),
+            });
+        },
+    });
+};
+
+export const useMapRenameMutation = () => {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: (parameters: MapRenameActionRequestParameters) => {
+            return sendMapRenameCommand(parameters).then(fetchMapList);
+        },
+        onError: useOnCommandError(Capability.MapList),
+        onSuccess: async (data, ...args) => {
+            queryClient.setQueryData<MapEntry[]>([QueryKey.MapList], data, {
+                updatedAt: Date.now(),
+            });
+        },
+    });
+};
+
+export const useMapDeleteMutation = () => {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: (parameters: MapDeleteActionRequestParameters) => {
+            return sendMapDeleteCommand(parameters).then(fetchMapList);
+        },
+        onError: useOnCommandError(Capability.MapList),
+        onSuccess: async (data, ...args) => {
+            queryClient.setQueryData<MapEntry[]>([QueryKey.MapList], data, {
+                updatedAt: Date.now(),
+            });
+        },
     });
 };
 

@@ -300,7 +300,7 @@ const SystemInformation = (): React.ReactElement => {
 
         const items = [
             {
-                header: "Manufacturer",
+                header: "Manufacturer2222",
                 body: robotInformation?.manufacturer
             },
             {

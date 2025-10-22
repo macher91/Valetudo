@@ -1,0 +1,51 @@
+{
+  "/api/v2/robot/capabilities/MapListCapability": {
+    "put": {
+      "tags": [
+        "MapListCapability"
+      ],
+      "summary": "Change map",
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "map_select_current",
+                    "map_rename",
+                    "map_delete"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "$ref": "#/components/responses/200"
+        },
+        "400": {
+          "$ref": "#/components/responses/400"
+        }
+      }
+    },
+    "get": {
+      "tags": [
+        "MapListCapability"
+      ],
+      "summary": "List saved maps",
+      "responses": {
+        "200": {
+          "$ref": "#/components/responses/200"
+        },
+        "400": {
+          "$ref": "#/components/responses/400"
+        }
+      }
+    }
+  }
+}

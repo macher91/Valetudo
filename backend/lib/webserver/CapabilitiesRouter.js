@@ -32,7 +32,6 @@ class CapabilitiesRouter {
 
         Object.values(this.robot.capabilities).forEach(robotCapability => {
             const matchedRouter = CAPABILITY_TYPE_TO_ROUTER_MAPPING[robotCapability.getType()];
-
             if (matchedRouter) {
                 this.router.use(
                     "/" + robotCapability.getType(),
@@ -96,6 +95,7 @@ const CAPABILITY_TYPE_TO_ROUTER_MAPPING = {
     [capabilities.MopTwistControlCapability.TYPE]: capabilityRouters.SimpleToggleCapabilityRouter,
     [capabilities.MopExtensionFurnitureLegHandlingControlCapability.TYPE]: capabilityRouters.SimpleToggleCapabilityRouter,
     [capabilities.MopDockMopAutoDryingControlCapability.TYPE]: capabilityRouters.SimpleToggleCapabilityRouter,
+    [capabilities.MapListCapability.TYPE]: capabilityRouters.MapListCapabilityRouter,
 };
 
 module.exports = CapabilitiesRouter;

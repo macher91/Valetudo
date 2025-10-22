@@ -3,5 +3,6 @@ module.exports = {
     BatteryStateAttribute: require("./BatteryStateAttribute"),
     DockStatusStateAttribute: require("./DockStatusStateAttribute"),
     PresetSelectionStateAttribute: require("./PresetSelectionStateAttribute"),
-    StatusStateAttribute: require("./StatusStateAttribute")
+    StatusStateAttribute: require("./StatusStateAttribute"),
+    MulitMapStateAttribute: require("./MultiMapStateAttribute")
 };

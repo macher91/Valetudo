@@ -19,6 +19,7 @@ export enum Capability {
     ManualControl = "ManualControlCapability",
     HighResolutionManualControl = "HighResolutionManualControlCapability",
     MapReset = "MapResetCapability",
+    MapList = "MapListCapability",
     MapSegmentEdit = "MapSegmentEditCapability",
     MapSegmentRename = "MapSegmentRenameCapability",
     MapSegmentation = "MapSegmentationCapability",
@@ -90,6 +91,12 @@ export interface Segment {
     name?: string;
 }
 
+export interface MapEntry {
+    id: number;
+    name: string;
+    cur: boolean;
+}
+
 export interface RobotInformation {
     manufacturer: string;
     modelName: string;
@@ -154,6 +161,19 @@ export interface MapSegmentationActionRequestParameters {
     segment_ids: string[];
     iterations?: number;
     customOrder?: boolean;
+}
+
+export interface MapSelectCurrentActionRequestParameters {
+    map_id: number;
+}
+
+export interface MapRenameActionRequestParameters {
+    map_id: number;
+    name: string;
+}
+
+export interface MapDeleteActionRequestParameters {
+    map_id: number;
 }
 
 export interface MapSegmentEditJoinRequestParameters {

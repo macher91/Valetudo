@@ -31,4 +31,5 @@ module.exports = {
     WifiConfigurationCapabilityRouter: require("./WifiConfigurationCapabilityRouter"),
     WifiScanCapabilityRouter: require("./WifiScanCapabilityRouter"),
     ZoneCleaningCapabilityRouter: require("./ZoneCleaningCapabilityRouter"),
+    MapListCapabilityRouter: require("./MapListCapabilityRouter")
 };

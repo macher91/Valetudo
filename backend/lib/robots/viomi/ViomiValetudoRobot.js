@@ -132,6 +132,10 @@ class ViomiValetudoRobot extends MiioValetudoRobot {
             robot: this
         }));
 
+        this.registerCapability(new capabilities.ViomiMapListCapability({
+            robot: this
+        }));
+
         this.registerCapability(new capabilities.ViomiDoNotDisturbCapability({
             robot: this
         }));

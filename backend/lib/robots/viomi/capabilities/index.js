@@ -19,4 +19,5 @@ module.exports = {
     ViomiVoicePackManagementCapability: require("./ViomiVoicePackManagementCapability"),
     ViomiWaterUsageControlCapability: require("./ViomiWaterUsageControlCapability"),
     ViomiZoneCleaningCapability: require("./ViomiZoneCleaningCapability"),
+    ViomiMapListCapability: require("./ViomiMapListCapability")
 };

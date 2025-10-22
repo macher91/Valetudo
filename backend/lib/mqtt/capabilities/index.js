@@ -16,5 +16,6 @@ module.exports = {
     SpeakerVolumeControlCapabilityMqttHandle: require("./SpeakerVolumeControlCapabilityMqttHandle"),
     TotalStatisticsCapabilityMqttHandle: require("./TotalStatisticsCapabilityMqttHandle"),
     WifiConfigurationCapabilityMqttHandle: require("./WifiConfigurationCapabilityMqttHandle"),
-    ZoneCleaningCapabilityMqttHandle: require("./ZoneCleaningCapabilityMqttHandle")
+    ZoneCleaningCapabilityMqttHandle: require("./ZoneCleaningCapabilityMqttHandle"),
+    MultiMapCapabilityMqttHandle: require("./MultiMapCapabilityMqttHandle")
 };
