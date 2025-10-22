@@ -55,6 +55,7 @@ class RobotMqttHandle extends MqttHandle {
                     capability: capability,
                     controller: this.controller,
                     robot: this.robot,
+                    valetudoEventStore: this.valetudoEventStore,
                 }));
             }
         }
