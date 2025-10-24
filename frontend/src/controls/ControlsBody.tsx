@@ -41,7 +41,6 @@ const ControlsBody = (): React.ReactElement => {
     const {
         data: robotInformation,
     } = useRobotInformationQuery();
-    console.log(mapList)
 
     return (
         <Grid2 container spacing={1.5} direction="column" sx={{userSelect: "none"}}>

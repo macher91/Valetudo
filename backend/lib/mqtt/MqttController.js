@@ -264,7 +264,6 @@ class MqttController {
                 if (this.state !== HomieCommonAttributes.STATE.READY) {
                     return;
                 }
-                this.robotHandle.re
                 this.robotHandle.refresh().catch((reason => {
                     Logger.error("Failed auto refresh:", reason);
                 }));

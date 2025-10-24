@@ -50,10 +50,10 @@ const MultiMapPage = (): React.ReactElement => {
         isPending: robotStatusPending
     } = useRobotStatusQuery();
 
-    const [
-    ] = useCapabilitiesSupported(
-        Capability.MapList,
-    );
+    // const [
+    // ] = useCapabilitiesSupported(
+    //     Capability.MapList,
+    // );
 
     const {
         mutate: executeMapSelectCurrentAction,
@@ -71,8 +71,6 @@ const MultiMapPage = (): React.ReactElement => {
     } = useMapDeleteMutation();
 
     const theme = useTheme();
-
-    let helpText = "";
 
 
     if (mapsLoadError) {
@@ -162,7 +160,7 @@ const MultiMapPage = (): React.ReactElement => {
             </DialogTitle>
             <DialogContent>
             <DialogContentText id="alert-dialog-description">
-                Are you sure you want to delete map '{selectedMap?.name}'?
+                Are you sure you want to delete map &apos;{selectedMap?.name}&apos;?
                 This action cannot be undone.
             </DialogContentText>
             </DialogContent>
