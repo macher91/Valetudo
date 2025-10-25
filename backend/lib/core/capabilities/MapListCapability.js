@@ -1,5 +1,6 @@
 const Capability = require("./Capability");
 const NotImplementedError = require("../NotImplementedError");
+const ValetudoMultiMap = require("../../entities/core/ValetudoMultimapMap");
 
 /**
  * @template {import("../ValetudoRobot")} T
@@ -7,7 +8,7 @@ const NotImplementedError = require("../NotImplementedError");
 class MapListCapability extends Capability {
     /**
      * @abstract
-     * @returns {Promise<void>}
+     * @returns {Promise<Array<ValetudoMultiMap>>}
      */
     async getMaps(maps) {
         throw new NotImplementedError();

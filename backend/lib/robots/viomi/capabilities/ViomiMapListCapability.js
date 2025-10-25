@@ -1,4 +1,5 @@
 const MapListCapability = require("../../../core/capabilities/MapListCapability");
+const ValetudoMultiMap = require("../../../entities/core/ValetudoMultimapMap");
 const Logger = require("../../../Logger");
 const events = require("../../../valetudo_events/events");
 
@@ -14,17 +15,22 @@ class ViomiMapListCapability extends MapListCapability {
     }
     /**
      * @abstract
-     * @returns {Promise<void>}
+     * @returns {Promise<Array<ValetudoMultiMap>>}
      */
     async getMaps() {
-        const maps = await this.robot.sendCommand("get_map");
+        const maps = (await this.robot.sendCommand("get_map")).map(map => {
+            return new ValetudoMultiMap(map)
+        })
         this.robot.state.maps = maps;
         await this.robot.valetudoEventStore.raise(new events.MultiMapRefreshValetudoEvent({}));
         return maps;
     }
 
     async setMap(mapId) {
-        return await this.robot.sendCommand("set_map", [mapId]);
+        await this.robot.sendCommand("set_map", [mapId]);
+        await this.robot.valetudoEventStore.raise(new events.MultiMapRefreshValetudoEvent({}));
+        return 
+
     }
 
     async deleteMap(mapId) {
