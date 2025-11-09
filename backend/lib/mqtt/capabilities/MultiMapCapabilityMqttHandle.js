@@ -74,6 +74,7 @@ class MultiMapCapabilityMqttHandle extends CapabilityMqttHandle {
 
                 if (map) {
                     await this.capability.setMap(map.id);
+                    this.controller.onMapUpdated()
                 } else {
                     throw new Error("Invalid map name");
                 }

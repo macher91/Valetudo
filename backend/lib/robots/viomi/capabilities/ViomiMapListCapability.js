@@ -28,9 +28,8 @@ class ViomiMapListCapability extends MapListCapability {
 
     async setMap(mapId) {
         await this.robot.sendCommand("set_map", [mapId]);
+        this.robot.pollMap(); //This will lead to a map update which then causes a mqtt refresh
         await this.robot.valetudoEventStore.raise(new events.MultiMapRefreshValetudoEvent({}));
-        return 
-
     }
 
     async deleteMap(mapId) {
